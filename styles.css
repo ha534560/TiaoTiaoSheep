@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+:root {
+    --bg: #fff0f5;
+    /* Lavender Blush */
+    --card-bg: #ffffff;
+    --text: #6d6d6d;
+    --text-heading: #4a4a4a;
+    --accent: #ff8fab;
+    /* Pastel Pink */
+    --accent-hover: #fb6f92;
+    /* Darker Pink */
+    --shadow: 0 10px 30px rgba(255, 143, 171, 0.2);
+    --border-radius: 30px;
+    font-family: 'Quicksand', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background-color: var(--bg);
+    /* Cute Polka Dot Pattern */
+    background-image: radial-gradient(#ffc2d1 3px, transparent 3px);
+    background-size: 40px 40px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.profile {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 4px solid #fff;
+    border-radius: var(--border-radius);
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+/* Cute decorative elements */
+.profile::before {
+    content: "♥";
+    position: absolute;
+    top: -15px;
+    right: 40px;
+    font-size: 40px;
+    color: var(--accent);
+    transform: rotate(15deg);
+    text-shadow: 2px 2px 0 #fff;
+    animation: float 3s ease-in-out infinite;
+}
+
+.profile::after {
+    content: "✨";
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-size: 24px;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(15deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(15deg);
+    }
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.avatar {
+    width: 130px;
+    height: 130px;
+    padding: 6px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.avatar:hover {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--bg);
+}
+
+.profile-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    letter-spacing: -0.02em;
+}
+
+.tagline {
+    margin: 0;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.social-link {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--accent);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 4px 10px rgba(255, 143, 171, 0.15);
+}
+
+.social-link:hover {
+    transform: translateY(-5px);
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(255, 143, 171, 0.4);
+}
+
+.social-link svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.cta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.cta-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Centered Text */
+    padding: 18px 24px;
+    background: #fff;
+    border-radius: 50px;
+    /* Pill shape */
+    text-decoration: none;
+    color: var(--text-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    /* Bouncy effect */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-card:hover {
+    transform: scale(1.03);
+    color: var(--accent-hover);
+    border-color: var(--bg);
+    box-shadow: 0 8px 25px rgba(255, 143, 171, 0.25);
+}
+
+.cta-card.outline {
+    background: transparent;
+    border: 2px dashed #ffc2d1;
+    box-shadow: none;
+    color: var(--text);
+}
+
+.cta-card.outline:hover {
+    background: #fff;
+    border-style: solid;
+    border-color: var(--accent);
+}
+
+.cta-card.locked {
+    opacity: 0.6;
+    background: #f8f8f8;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.cta-card.locked:hover {
+    transform: none;
+    color: var(--text);
+}
+
+.cta-divider {
+    height: 2px;
+    background: #ffc2d1;
+    margin: 16px 40px;
+    border-radius: 2px;
+    opacity: 0.5;
+}
+
+.footer {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.footer .footnote {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 32px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 99px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 4px 15px rgba(255, 143, 171, 0.4);
+}
+
+.cta-primary:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: var(--accent-hover);
+    box-shadow: 0 8px 25px rgba(251, 111, 146, 0.5);
+}
+
+.status-chip {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+    font-weight: 700;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px;
+    }
+
+    .profile {
+        padding: 40px 24px;
+    }
+}
